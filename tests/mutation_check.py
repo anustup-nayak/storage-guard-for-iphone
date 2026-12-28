@@ -51,7 +51,7 @@ def attempt(b):
     path, old, new, _ = b
     with tempfile.TemporaryDirectory() as t:
         copy = pathlib.Path(t, "p")
-        shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", "results"))
+        shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
         f = copy / path
         text = f.read_text(encoding="utf-8")
         if old not in text:
