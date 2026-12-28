@@ -1,0 +1,13 @@
+{
+  "description": "Blocks common commands that could delete things from an iPhone, and edits to the protected list",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/phone_guard.py\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "storage-guard-for-iphone",
+  "description": "Skills that keep an iPhone from filling up, and plan cleanups that you approve and finish yourself.",
+  "owner": {
+    "name": "anustup-nayak"
+  },
+  "plugins": [
+    {
+      "name": "storage-guard-for-iphone",
+      "source": "./",
+      "description": "Keep an iPhone from filling up, and plan cleanups that you approve and finish yourself."
+    }
+  ]
+}
