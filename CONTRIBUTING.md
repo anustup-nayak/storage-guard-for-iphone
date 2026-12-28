@@ -11,7 +11,7 @@ The most useful help is a report from a real phone: what filled it, what freed s
 
 For changes:
 
-1. Run `python3 tests/test_safety.py`.
+1. Run `python3 -m unittest discover -s tests`, and `python3 tests/mutation_check.py` for safety rules.
 2. Don't add anything that deletes, sends or uploads. Don't weaken a safety rule.
 3. If code enforces a new rule, add a test that tries to break it.
 4. Say what you tested, on which phone and iOS version, and what you didn't.

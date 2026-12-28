@@ -26,12 +26,20 @@ def run(*cmd, timeout=90):
     return r.stdout
 
 
+def number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0
+
+
+def unreadable(what):
+    sys.exit(f"Could not read {what} from the phone. Use screenshots instead; don't guess the numbers.")
+
+
 def plist(raw, what):
     start = raw.find(b"<?xml")
     try:
         return plistlib.loads(raw[max(start, 0):])
     except Exception:
-        sys.exit(f"Could not read {what} from the phone. Use screenshots instead; don't guess the numbers.")
+        unreadable(what)
 
 
 def pick_phone(wanted):
@@ -49,11 +57,16 @@ def pick_phone(wanted):
 
 def measure(udid):
     disk = plist(run("ideviceinfo", "-u", udid, "-q", "com.apple.disk_usage", "-x"), "storage figures")
+    if not isinstance(disk, dict):
+        unreadable("storage figures")
     total, free = disk.get("TotalDiskCapacity"), disk.get("AmountDataAvailable")
-    if not total or free is None or not 0 <= free <= total:
+    if not (number(total) and number(free) and 0 < total and free <= total):
         sys.exit("The phone didn't report usable storage figures. Use screenshots instead; don't guess the numbers.")
     apps = plist(run("ideviceinstaller", "-u", udid, "list", "--user", "--xml", "-a", "CFBundleIdentifier",
                      "-a", "CFBundleDisplayName", "-a", "StaticDiskUsage", "-a", "DynamicDiskUsage"), "app sizes")
+    if not isinstance(apps, list) or not all(
+            isinstance(a, dict) and number(a.get("StaticDiskUsage", 0)) and number(a.get("DynamicDiskUsage", 0)) for a in apps):
+        unreadable("app sizes")
     rows = [{"app": a.get("CFBundleDisplayName") or a.get("CFBundleIdentifier", "?"),
              "app_gb": a.get("StaticDiskUsage", 0) / GB, "data_gb": a.get("DynamicDiskUsage", 0) / GB} for a in apps]
     rows.sort(key=lambda a: -(a["app_gb"] + a["data_gb"]))

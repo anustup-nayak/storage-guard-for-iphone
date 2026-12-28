@@ -6,9 +6,9 @@ This repository holds one skill: `skills/storage-guard-for-iphone/SKILL.md`.
 
 **If the user wants to change this repository:**
 
-- Run `python3 tests/test_safety.py` before and after. It uses a pretend photo library.
+- Run `python3 -m unittest discover -s tests` before and after, and `python3 tests/mutation_check.py` if you touch a safety rule. They use a pretend photo library.
 - Never add a command that deletes, sends or uploads anything.
-- Never weaken a safety rule to make something work. A new rule enforced by code needs a test.
+- Never weaken a safety rule to make something work. A new rule enforced by code needs a test, and a line in `tests/mutation_check.py`.
 - Keep it free of private details: names, chats, screenshots, storage logs.
 - Standard-library Python only, 3.8 or newer. Plain words in every document.
 - If you change a rule in `SKILL.md` or `trust.md`, check `PROMPT.md` too. Keep `PROMPT.md` under 8,000 characters.

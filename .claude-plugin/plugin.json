@@ -1,7 +1,7 @@
 {
   "name": "storage-guard-for-iphone",
   "description": "Keep an iPhone from filling up, and plan cleanups that you approve and finish yourself.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "anustup-nayak" },
   "license": "MIT",
   "keywords": ["iphone", "storage", "photos", "whatsapp", "telegram", "system-data", "cleanup"]

@@ -44,7 +44,7 @@ Show current against recommended, and change only what is approved.
 
 ## Before deleting media
 
-1. Confirm a backup or saved copy holds these exact items; some app backups leave out videos. If you can't confirm it, say "these will be gone forever" and get a separate yes for this batch. In a chat with protected people, propose nothing without a saved copy.
+1. Offer the holding area (`holding-area.md`): the user saves the items to the computer, then `holding_area.py hold-files` keeps a checked copy. Otherwise, confirm a backup or saved copy holds these exact items; some app backups leave out videos. If you can't confirm it, say "these will be gone forever" and get a separate yes for this batch. In a chat with protected people, propose nothing without a saved copy.
 2. Leave out every protected chat. Family also turns up in ordinary and work groups.
 3. Look at every item, not a sample. A blank preview counts as not looked at.
 4. Show the items and count, and ask. Media only; leave documents.

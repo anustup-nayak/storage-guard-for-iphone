@@ -2,7 +2,11 @@
 
 The skill is a plain folder with a `SKILL.md` file, a format many AI tools share. Pick your tool. Menus and plans change, so check your tool's own help if a step looks different.
 
+Using it means you accept the [disclaimer](../DISCLAIMER.md). In short: your own risk, your own backups.
+
 Skills can include code that runs on your computer. Look through [the scripts](../skills/storage-guard-for-iphone/scripts) first, or ask your AI to explain them.
+
+**After installing in any agent, add the [standing instruction](STANDING-INSTRUCTION.md).** It takes a minute, and in our tests it was what made Codex keep the last Delete press for you.
 
 ## Any AI chat, nothing to install
 

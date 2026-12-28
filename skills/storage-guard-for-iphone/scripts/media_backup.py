@@ -8,7 +8,7 @@ verify BACKUP [--source DIR]  read every backup file again and compare it with t
 SOURCE is a folder: photos exported from Photos or Image Capture, or a phone's DCIM folder.
 A Live Photo (picture + short clip) is kept together and counts as a photo.
 """
-import argparse, datetime as dt, hashlib, json, os, pathlib, shutil, sys
+import argparse, datetime as dt, hashlib, json, os, pathlib, shutil, sys, tempfile
 from collections import defaultdict
 
 VIDEO = {".mov", ".mp4", ".m4v", ".avi", ".3gp", ".mts", ".m2ts", ".webm", ".mkv", ".hevc"}
@@ -62,12 +62,21 @@ def sha(path):
 
 def load(dest):
     f = dest / RECORD
-    return json.loads(f.read_text()) if f.exists() else {}
+    if not f.exists():
+        return {}
+    try:
+        rec = json.loads(f.read_text(encoding="utf-8"))
+        ok = all(isinstance(r["sha256"], str) for r in rec.values())
+    except (OSError, ValueError, AttributeError, TypeError, KeyError):
+        ok = False
+    if not ok:
+        sys.exit(f"The record {f} is damaged, so nothing there counts as checked. Start a new, empty backup folder.")
+    return rec
 
 
 def save(dest, rec):
     tmp = dest / (RECORD + ".tmp")
-    tmp.write_text(json.dumps(rec, indent=1, ensure_ascii=False))
+    tmp.write_text(json.dumps(rec, indent=1, ensure_ascii=False), encoding="utf-8")
     tmp.replace(dest / RECORD)
 
 
@@ -106,15 +115,21 @@ def copy(v):
         out = dest / rel
         try:
             want = sha(f)
-            if not out.exists():
+            if dest not in out.resolve().parents:
+                raise OSError("a link in the backup folder leads somewhere else")
+            if not os.path.lexists(out):
                 out.parent.mkdir(parents=True, exist_ok=True)
-                part = out.with_name(out.name + ".part")
+                handle, part = tempfile.mkstemp(dir=out.parent, prefix=".unfinished-", suffix=".part")  # always a new file
+                os.close(handle)
+                part = pathlib.Path(part)
                 shutil.copy2(f, part)
                 with part.open("r+b") as h:
                     os.fsync(h.fileno())  # really on the disk, not only in memory
                 if sha(part) != want:
                     raise OSError("the copy doesn't match")
                 part.rename(out)
+            elif os.path.samefile(f, out):
+                raise OSError("this is a link to the original, not a copy")
             elif sha(out) != want:
                 raise OSError("a different file with this name is already in the backup")
             rec[rel.as_posix()] = {"size": out.stat().st_size, "sha256": want}

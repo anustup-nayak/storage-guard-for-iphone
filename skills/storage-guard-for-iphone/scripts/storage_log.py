@@ -5,7 +5,7 @@ add  --used 101.96 --total 128 [--item "System Data=23.3" ...] [--date YYYY-MM-D
 report
 Use --note cleanup (or update) when space was freed on purpose: the forecast restarts there.
 """
-import argparse, datetime as dt, json, pathlib
+import argparse, datetime as dt, json, math, pathlib, sys
 
 from guard_profile import HOME
 
@@ -15,7 +15,16 @@ FILE = HOME / "history.jsonl"
 def rows(path):
     if not path.exists():
         return []
-    return sorted((json.loads(l) for l in path.read_text().splitlines() if l.strip()), key=lambda r: r["date"])
+    out = []
+    for n, l in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if l.strip():
+            try:
+                r = json.loads(l)
+                dt.date.fromisoformat(r["date"]), r["total"] - r["used"]
+            except (ValueError, KeyError, TypeError):
+                sys.exit(f"Line {n} of {path} is damaged. Ask the user before changing it.")
+            out.append(r)
+    return sorted(out, key=lambda r: r["date"])
 
 
 def daily_growth(rs):
@@ -71,10 +80,17 @@ if __name__ == "__main__":
     s.add_parser("report")
     v = p.parse_args()
     if v.cmd == "add":
-        if not 0 < v.used <= v.total:
+        if v.file.suffix != ".jsonl":
+            p.error("--file must end in .jsonl")
+        if not 0 < v.used <= v.total < math.inf:
             p.error("--used must be between 0 and --total, in GB")
-        items = {k.strip(): float(x) for k, x in (i.rsplit("=", 1) for i in v.item)}
+        try:
+            items = {k.strip(): float(x) for k, x in (i.rsplit("=", 1) for i in v.item)}
+        except ValueError:
+            p.error('--item looks like "System Data=23.3"')
+        if not all(0 <= x < math.inf for x in items.values()):
+            p.error("--item sizes must be ordinary numbers in GB")
         v.file.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with v.file.open("a") as f:
+        with v.file.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"date": str(v.date), "used": v.used, "total": v.total, "items": items, "note": v.note, "source": v.source}) + "\n")
     print(report(rows(v.file)))

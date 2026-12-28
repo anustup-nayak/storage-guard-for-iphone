@@ -9,6 +9,7 @@ T() { python3 <skill>/scripts/photos_tool.py "$@"; }
 T snapshot $W/before.json                 # id, name, size and date of every item
 T find $W/before.json $W/shots.json --kind phone-shaped
 T find $W/before.json $W/videos.json --kind videos --top 100
+python3 <skill>/scripts/holding_area.py hold $W/approved.json
 T album $W/approved.json "To Delete - Final Check"
 T verify $W/before.json $W/after.json $W/approved.json
 ```
@@ -35,7 +36,7 @@ For phones without iCloud Photos, see `setups.md`.
 
 ## Delete, one batch at a time
 
-1. Take a fresh snapshot and build the review album, 100 items at most.
+1. Take a fresh snapshot (a new file name each time: the scripts never replace a file). Hold copies (`holding-area.md`), then build the review album, 100 items at most.
 2. **The user opens the album in Photos and scrolls through all of it.** They take out anything they want to keep.
 3. If they removed any, count again and say the new number.
 4. The user selects all in the album, checks the number in Image → "Delete N Photos" (or Videos, or Items) and presses it. "Remove from Album" isn't a deletion. If N is wrong, they cancel.

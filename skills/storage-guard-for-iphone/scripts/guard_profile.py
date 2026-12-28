@@ -16,14 +16,22 @@ LISTS = {"person": "people", "chat": "chats", "keep": "keep"}
 def load():
     if not FILE.exists():
         sys.exit("No profile yet. Ask the user who must never be deleted, then run guard_profile.py add.")
-    return json.loads(FILE.read_text())
+    try:
+        d = json.loads(FILE.read_text(encoding="utf-8"))
+        ok = all(isinstance(d.get(k, []), list) and all(isinstance(x, str) and x.strip() for x in d.get(k, [])) for k in LISTS.values())
+        ok = ok and (d.get("people") or d.get("nobody") is True)  # an empty list alone could be damage
+    except (OSError, ValueError, AttributeError):
+        ok = False
+    if not ok:
+        sys.exit(f"The protected list is damaged: {FILE}. Stop, and ask the user to check it. Don't replace it.")
+    return {"people": [], "chats": [], "keep": [], "total_gb": None, **d}
 
 
 def save(d):
     HOME.mkdir(mode=0o700, parents=True, exist_ok=True)
     tmp = FILE.with_suffix(".tmp")
     tmp.touch(0o600)
-    tmp.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+    tmp.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     tmp.replace(FILE)
 
 
@@ -49,6 +57,7 @@ if __name__ == "__main__":
         if not a.nobody and not d["people"]:
             p.error("give --person for each protected person, or --nobody if the user said so")
         d["total_gb"] = a.total or d.get("total_gb")
+        d["nobody"] = not d["people"]
         save(d)
     elif a.cmd == "remove":
         d = load()
@@ -58,5 +67,6 @@ if __name__ == "__main__":
             sys.exit("Nothing changed.")
         for key in LISTS.values():
             d[key] = [x for x in d[key] if x.lower() != a.name.lower()]
+        d["nobody"] = not d["people"]
         save(d)
     print(json.dumps(load(), indent=1, ensure_ascii=False))
