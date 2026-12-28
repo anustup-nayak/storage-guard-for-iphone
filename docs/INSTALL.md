@@ -6,7 +6,7 @@ Skills can include code that runs on your computer. Look through [the scripts](.
 
 ## Any AI chat, nothing to install
 
-Copy [PROMPT.md](../PROMPT.md) into a new chat and add a screenshot. Works with ChatGPT, Gemini, Copilot, Claude, and local models that can read pictures. For repeated use, put it in the instructions of a ChatGPT Project, a custom GPT or a Gemini Gem.
+Copy [PROMPT.md](../PROMPT.md) into a new chat and add a screenshot. Made for ChatGPT, Gemini, Grok, Copilot, Claude, and local models that can read pictures. For repeated use, put it in the instructions of a ChatGPT Project, a custom GPT or a Gemini Gem.
 
 ## OpenAI Codex
 

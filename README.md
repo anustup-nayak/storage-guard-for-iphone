@@ -2,13 +2,13 @@
 
 **Your iPhone is full. Your AI assistant can find out why. It is told never to press Delete. You do that.**
 
-Works with **ChatGPT, Codex, Claude, Gemini, Cursor** and other AI tools. It finds what is really eating the space, fixes the settings behind it, and warns you before the phone fills up again.
+Made for **ChatGPT, Codex, Claude, Gemini, Grok, Cursor** and other AI tools. It finds what is really eating the space, fixes the settings behind it, and warns you before the phone fills up again.
 
 On the 128 GB iPhone it was built on, hours of deleting photos and chats barely helped. Two switches in Settings freed **12.3 GB**. Your phone will differ; the point is to look at the biggest causes first.
 
 ## Start in one minute
 
-**Any AI chat, nothing to install:** copy [PROMPT.md](PROMPT.md) into ChatGPT, Gemini, Claude or another chat, and add a screenshot of Settings → General → iPhone Storage.
+**Any AI chat, nothing to install:** copy [PROMPT.md](PROMPT.md) into ChatGPT, Gemini, Grok, Claude or another chat, and add a screenshot of Settings → General → iPhone Storage.
 
 **Codex, Claude Code, Gemini CLI, Cursor and other agents:** see [how to install](docs/INSTALL.md). Then say *"My iPhone storage is full, help."*
 
@@ -60,7 +60,7 @@ The scripts run on your computer and send nothing anywhere. Your protected names
 
 ## Status
 
-**Early version. Nobody has yet done a complete run of this public version on a real phone.** It grew out of one real cleanup, done with Claude, on one iPhone (iOS 27) and one Mac (macOS 26), with WhatsApp as the only chat app tried hands-on. USB measuring has only been tested with simulated phone output so far. The safety rules were pressure-tested with Claude models in made-up situations. The skill and the copy-and-paste prompt each passed one made-up test in Codex. ChatGPT, Gemini, Cursor and others haven't been tested yet, and may follow the rules less well. Guidance for the others comes from help pages and general knowledge. Reports from other phones are very welcome in Issues. Please remove private details from screenshots.
+**Early version. Nobody has yet done a complete run of this public version on a real phone.** It grew out of one real cleanup, done with Claude, on one iPhone (iOS 27) and one Mac (macOS 26), with WhatsApp as the only chat app tried hands-on. USB measuring has only been tested with simulated phone output so far. The safety rules were pressure-tested with Claude models in made-up situations. The skill and the copy-and-paste prompt each passed one made-up test in Codex. ChatGPT, Gemini, Grok, Cursor and others haven't been tested yet, and may follow the rules less well. Guidance for the others comes from help pages and general knowledge. Reports from other phones are very welcome in Issues. Please remove private details from screenshots.
 
 ## More
 

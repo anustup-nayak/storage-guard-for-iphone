@@ -1,6 +1,6 @@
 # Use it with any AI chat
 
-For ChatGPT, Gemini, Copilot, Claude or a local model, with nothing to install. Copy everything below the line into a new chat, or into the instructions of a ChatGPT Project, a custom GPT or a Gemini Gem. Then add a screenshot of **Settings → General → iPhone Storage**. Use an AI that can read pictures; otherwise type the numbers in.
+For ChatGPT, Gemini, Grok, Copilot, Claude or a local model, with nothing to install. Copy everything below the line into a new chat, or into the instructions of a ChatGPT Project, a custom GPT or a Gemini Gem. Then add a screenshot of **Settings → General → iPhone Storage**. Use an AI that can read pictures; otherwise type the numbers in.
 
 This is the short version. It has no scripts, so it can't check your photo library or keep a history for you.
 
