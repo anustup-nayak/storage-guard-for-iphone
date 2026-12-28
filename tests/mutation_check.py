@@ -59,16 +59,18 @@ def attempt(b):
         f.write_text(text.replace(old, new), encoding="utf-8")
         r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-f", "-s", str(copy / "tests")], capture_output=True, text=True,
                            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}, timeout=240)
+        if not b[3] and b[1] == b[2] and r.returncode:
+            print(r.stderr[-3000:])
         return "caught" if r.returncode else "SURVIVED"
 
 
 if __name__ == "__main__":
-    with concurrent.futures.ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
-        results = list(pool.map(attempt, BREAKS))
-    failed = 0
     control = attempt(("PROMPT.md", "RULES", "RULES", ""))  # with nothing broken, the suite must pass, or "caught" means nothing
     if control != "SURVIVED":
         sys.exit("The suite fails even when nothing is broken, so this check proves nothing.")
+    with concurrent.futures.ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool:
+        results = list(pool.map(attempt, BREAKS))
+    failed = 0
     for b, r in zip(BREAKS, results):
         excused = r == "SURVIVED" and b[3] is None
         failed += r != "caught" and not excused
